@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import express from 'express';
+import express, { text } from 'express';
 import {
   ButtonStyleTypes,
   InteractionResponseFlags,
@@ -8,8 +8,7 @@ import {
   MessageComponentTypes,
   verifyKeyMiddleware,
 } from 'discord-interactions';
-import { getRandomEmoji, DiscordRequest } from './utils.js';
-import { getShuffledOptions, getResult } from './game.js';
+
 
 // Create an express app
 const app = express();
@@ -39,10 +38,15 @@ app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async fun
    */
   if (type === InteractionType.APPLICATION_COMMAND) {
     const { name } = data;
+    const { counter } = 0;
 
     // "test" command
-    if (name === 'test') {
+    if (name === 'start counting') {
       // Send a message into the channel where command was triggered from
+      for (let i = 0; i < 10000; i++) {
+        counter++;
+        let text = counter.toString();
+      }
       return res.send({
         type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
         data: {
@@ -51,7 +55,7 @@ app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async fun
             {
               type: MessageComponentTypes.TEXT_DISPLAY,
               // Fetches a random emoji to send from a helper function
-              content: `hello world ${getRandomEmoji()}`
+              content: `${text}`
             }
           ]
         },
